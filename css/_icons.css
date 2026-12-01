@@ -1,0 +1,313 @@
+/*************************
+######################
+>>> TABLE OF CONTENTS:
+######################
+## Be-icon
+  ├ Burger menu
+  ├ Caret
+  ├ Chevron
+  ├ Circle
+  ├ Exclamation
+  ├ External link
+  ├ Info (i)
+  ├ Left check
+  ├ Loading
+  ├ Rectangle
+  ├ Stop
+  ├ Triangle
+  └ Close / remove (x)
+
+## Stack
+
+
+*************************/
+
+@layer base {
+  /*
+  ## Be-icon
+  */
+  [be-icon] {
+    :where(&) {
+      color: var(--icon-color);
+    }
+
+    position: relative;
+
+    display: inline-block;
+    height: 1cap;
+    width: 1cap;
+    line-height: 1;
+
+    &::after,
+    &::before {
+      position: absolute;
+      display: block;
+
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /*** Burger menu ***/
+  [be-icon="burger-menu"] {
+    &::after {
+      content: "";
+
+      background: currentColor;
+      box-shadow: 0 -.27cap, 0 .25cap;
+      height: .125em;
+      width: 1cap;
+    }
+  }
+
+  /*** caret ***/
+  [be-icon="caret"] {
+    &::after {
+      content: "";
+
+      border-right: .375cap solid transparent;
+      border-bottom: .375cap solid currentColor;
+      border-left: .375cap solid transparent;
+    }
+  }
+
+  /*** chevron ***/
+  [be-icon="chevron"] {
+    &::after {
+      content: "";
+
+      border: 0 solid currentColor;
+      border-width: .25cap 0 0 .25cap;
+      height: .5cap;
+      width: .5cap;
+
+      transform: translate(-35%, -50%) rotate(-45deg);
+    }
+  }
+
+  /*** Circle ***/
+  [be-icon="circle"] {
+    &::after {
+      content:"";
+
+      background: currentColor;
+      border-radius: 50%;
+
+      height: 1cap;
+      width: 1cap;
+    }
+  }
+
+  /*** Excalamation ***/
+  [be-icon="!"] {
+    width: 1ch;
+
+    &::after {
+      content: "!";
+
+      font-family: monospace;
+      font-style: normal;
+      font-weight: bold;
+    }
+  }
+
+  /*** external link ***/
+  [be-icon="external-link"] {
+    &::before {
+      /* / */
+      content: "";
+
+      border-bottom: .25cap solid;
+
+      width: 1.25cap;
+      inset: .375cap auto auto -.15cap;
+      transform: rotate(-45deg);
+    }
+
+    &::after {
+      /* > */
+      content: "";
+
+      border-right: .25cap solid;
+      border-top: .25cap solid;
+
+      inset: .375cap auto auto .6cap;
+      height: .75cap;
+      width: .75cap;
+    }
+  }
+
+  /*** Info (i) ***/
+  [be-icon="i"] {
+    width: 1ch;
+
+    &::after {
+      content:"i";
+
+      font-family: serif;
+      font-style: italic;
+      font-weight: bold;
+
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /*** left check ***/
+  [be-icon="left-check"] {
+    width: 1.125cap;
+
+    &::after {
+      content: "";
+
+      border-width: 0 .2cap .2cap 0;
+      border-style: solid;
+
+      height: 1cap;
+      width: .5cap;
+      inset: .4cap auto auto .125cap;
+
+      rotate: 45deg;
+    }
+  }
+
+  /*** loading ***/
+  @keyframes rotatingAnimation {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  [be-icon="loading"] {
+    *:has(> &, > .visual-indicator > &) {
+      cursor: progress;
+    }
+
+    &::after {
+      content: "";
+
+      border: .25cap solid;
+      border-right: 0;
+      border-right-color: transparent;
+      border-top-color: transparent;
+      border-radius: 50%;
+
+      height: 1cap;
+      width: 1cap;
+
+      inset: auto;
+
+      animation: rotatingAnimation 500ms infinite linear;
+    }
+  }
+
+  /*** Rectangle ***/
+  [be-icon="rectangle"] {
+    &::after {
+      content:"";
+
+      background: currentColor;
+      border-radius: .25cap;
+
+      height: 1cap;
+      width: 1cap;
+    }
+  }
+
+  /*** Stop ***/
+  [be-icon="stop"] {
+    &::before,
+    &::after {
+      content: "";
+    }
+
+    &::before {
+      border: .25cap solid;
+      border-radius: 50%;
+
+      height: 1cap;
+      width: 1cap;
+    }
+
+    &::after {
+      border: 0 solid;
+      border-width: 0 0 .25cap 0;
+      border-radius: .25cap;
+
+      inset: .85cap auto auto .25cap;
+
+      height: .25cap;
+      width: 1cap;
+      translate: 0 -20%;
+      rotate: 45deg;
+    }
+  }
+
+  /*** Triangle ***/
+  [be-icon="triangle"] {
+    width: 1.25cap;
+
+    &::after {
+      content:"";
+
+      background: currentColor;
+      height: 1cap;
+      width: 1.25cap;
+
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      inset: unset;
+      transform: unset;
+    }
+  }
+
+  /*** Close / remove (x) ***/
+  [be-icon="x"] {
+    &::before,
+    &::after {
+      content: "";
+
+      border: 0 solid;
+      border-width: 0 0 .25cap 0;
+      border-radius: 1cap;
+      rotate: -45deg;
+      inset: .125cap auto auto .45cap;
+
+      width: 1cap;
+    }
+
+    &::before {
+      /* / */
+    }
+
+    &::after {
+      /* \ */
+      transform: translate(-50%, -50%) rotate(90deg) scaleX(-1);
+    }
+  }
+
+
+  /*
+  ## Stack
+  */
+  .stack {
+    display: inline-grid;
+    place-items: center;
+    height: 2em;
+    width: 2.5em;
+
+    > * {
+      grid-area: 1 / 1;
+    }
+  }
+
+  .stack-2x {
+    font-size: 2em;
+  }
+
+  .stack-1x {
+    line-height: inherit;
+  }
+}

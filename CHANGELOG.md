@@ -1,5 +1,47 @@
 # Changes to bakung.css
 
+### v26.12.0
+
+* I've done a massive cleanup and rewrite of the CSS in this version, adding and pruning a lot of rules and variables. There were way too many tweaks to document one by one, so i skipped the full changelog. That said, the codebase is now mature and stable, meaning no more massive changes down the road.
+
+### v26.4.0
+
+* Many changes have been implemented, such as renaming existing variables and adding new ones for specific elements. We've also introduced optional variables using the `--var-*` prefix, along with several property updates to various components.
+
+* Elements and components with specific color themes will display a glow effect based on the element's color when in the `:focus-visible` state.
+
+* Add `.form__control--no-outline-focus` class.
+
+* Update classes and variables `*borders*` to `*border*`.
+
+* Update classes and variables `*margins*` to `*margin*`.
+
+* Update classes and variables `*paddings*` to `*padding*`.
+
+* Update `backdrop-filter` of `.appear--*offcanvas` to `blur(.125rem)`.
+
+* Update `.badge:focus` and `.badge:hover` set `filter` property value to `brightness(103%)`.
+
+* Update `.navbar` remove `background` property and `--navbar--background` variable.
+
+* Update `.nav__item:hover` remove `background` property, except `.navbar--*compact`.
+
+* Add variables `--font-color-alt-3`, `--btn--ghost-background` and `--btn--ghost-active-background`.
+
+* Update `badge` set `margin` to `0.25rem`.
+
+* Update `.slide__indicator-item`, `.accordion__header`, and `.tab__nav` support `button` as navigation.
+
+* Change `be-divider-caption` to `data-divider-caption`.
+
+* Change `be-breadcrumb-divider` to `data-breadcrumb-divider`
+
+* Change `be-tooltip` to `data-tooltip`.
+
+* Change `[be-removeable]` to `.removeable`.
+
+* Change `[be-switchable]` to `.switchable`.
+
 ### v26.3.0
 
 * Update `background-color` of `appear--*offcanvas` to `blur(1px)`;

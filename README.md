@@ -42,9 +42,22 @@ https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@latest/
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400&family=Montserrat:wght@100..900&family=Sometype+Mono:wght@400..700&display=swap" rel="stylesheet">
-    
+
     <!--
-      Put your css files link here
+    `@bakung-ui/minimax.css` is already bundled into `@bakung-ui/bakung.css`.
+    Unless you are working with an unreleased or refactored version of the library,
+    simply import or link it by adding:
+
+      <link rel="stylesheet" href="./minimax/dist/minimax.css" />
+
+    alternatively, if you prefer to build or refactor both libraries from source, use the following:
+
+      <link rel="stylesheet" href="./minimax/css/index.css" />
+      <link rel="stylesheet" href="./bakung/css/index.css" />
+
+    When you are at the production stage, you only need one file.
+
+      <link rel="stylesheet" href="./dist/bakung.css" />
     -->
   </head>
   <body>
@@ -58,10 +71,11 @@ https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@latest/
 ```
 [MAIN FOLDER]
   ├ css                           // Files in here are editable
+  | ├ _components.css             // You can edit, though only to a limited extent
   | ├ _helpers.css                // You can edit, though only to a limited extent
-  | ├ _styles.css                 // You can edit, though only to a limited extent
-  | ├ _utilities.css              
-  | ├ _variables.css              
+  | ├ _icons.css
+  | ├ _utilities.css
+  | ├ _variables.css
   | └ index.css                   // Entry file to merge css files
   └ dist
     ├ bakung-lite-utils.min.css         // Included _utilities.css
@@ -69,7 +83,7 @@ https://cdn.jsdelivr.net/npm/@bakung-ui/bakung.css@latest/
     ├ bakung-lite-vars.min.css          // Included _variables.css
     ├ bakung-lite.min.css               // Without _utilities.css & _variables.css
     ├ bakung-lite.static.min.css        // Without variables
-    ├ bakung.css                        
+    ├ bakung.css
     ├ bakung.min.css                    // You shall use this for production
     └ bakung.min.static.css             // Without variables
 ```
@@ -101,9 +115,9 @@ contribution process easy and effective for everyone involved.
 If you intend to create repositories or distribution packages related to bakung.css, please follow the bakung-ui guidelines to ensure discoverability and ease of use for the community, [See the guideline](CONTRIBUTING.md#plugin-guidelines).
 
 
-## 
+##
 
-[<img width="150" alt="image" src="https://github.com/user-attachments/assets/3f30b3fa-049a-47e0-a288-241f623c7325" />][npm-url] [<img width="150" alt="image" src="https://github.com/user-attachments/assets/66d52d95-465e-4d3e-a0f5-56922755507b" />][classic-yarn-url] 
+[<img width="150" alt="image" src="https://github.com/user-attachments/assets/3f30b3fa-049a-47e0-a288-241f623c7325" />][npm-url] [<img width="150" alt="image" src="https://github.com/user-attachments/assets/66d52d95-465e-4d3e-a0f5-56922755507b" />][classic-yarn-url]
 [![changelog]][changelog-url]
 
 [npm-url]: https://www.npmjs.com/package/@bakung-ui/bakung.css

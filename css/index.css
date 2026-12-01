@@ -1,24 +1,34 @@
 @charset "UTF-8";
 /**
- * 
+ *
  * Entry file to merge css files.
- * 
+ *
  * This file is editable.
- * 
- * // Import the entire package's main file (if defined in package.json style/main fields)
+ *
+ * For better tracking of your variable and style overrides, we recommend using
+ * a separate file and importing it here.
+ *
+ * // Import the entire package's main file (if defined in package.json
+ * style/main fields)
  * @import "my-npm-package";
  *
  * // Import a specific file from the package
  * @import "my-npm-package/path/to/specific/file.css";
- * 
+ *
  */
 
-@layer base, ui;
+@layer base;
+
+@import "@bakung-ui/minimax.css/css/_variables.css";
 
 @import "./_variables.css";
 
-@import "./_styles.css";
+@import "@bakung-ui/minimax.css/css/_styles.css";
+
+@import "./_components.css";
 
 @import "./_helpers.css";
+
+@import "./_icons.css";
 
 @import "./_utilities.css";
