@@ -66,7 +66,6 @@
   --h--letter-spacing:-0.016em;
   --h--color:var(--var-font-color-alt-1);
   --h--margin:2.5rem 0 1.25rem;
-
   --h1--font:600 clamp(3.8rem, calc(3.425rem + 1.4vw), 4.175rem) / 1 Montserrat, sans-serif;
   --h2--font:600 clamp(2.97rem, calc(2.595rem + 1.3vw), 3.345rem) / 1 Montserrat, sans-serif;
   --h3--font:600 clamp(2.33rem, calc(1.955rem + 1.2vw), 2.705rem) / 1.125 Montserrat, sans-serif;
@@ -736,9 +735,7 @@
   --table-card--font-color:var(--th--color);
   --table-card--font-size:0.61805rem;
   --table-card--font-weight:400;
-}
-
-@layer base{
+} @layer base{
   *,:after,:before{
     box-sizing:border-box;
     margin:0;
@@ -6243,7 +6240,6 @@
     }
   }
 }
-
 @layer base{
   .offset-1{
     margin-left:8.33333333%;
